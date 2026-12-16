@@ -1,0 +1,34 @@
+Rotafondo mantiene tu pantalla de inicio siempre fresca rotando los fondos de los álbumes que elijas. Organiza tus fotos favoritas en colecciones, recórtalas al tamaño de tu pantalla y cambia de fondo automáticamente o con un solo toque.
+
+Funciones principales
+
+• Álbumes y fotos: crea todos los álbumes que quieras y añade fotos desde tu dispositivo. Los originales se guardan dentro de la app y puedes gestionarlos en cualquier momento.
+• Fondos ajustados a la pantalla: cada fondo se genera a la resolución real de tu pantalla, respetando la orientación EXIF. Elige Rellenar para recortar la foto o Ajustar para mostrar la imagen completa con los bordes cubiertos por una copia desenfocada.
+• Efectos: añade un oscurecido, desenfoque y viñeta para que los iconos y widgets se lean mejor. Los efectos se previsualizan en tiempo real y se pueden aplicar al fondo actual al instante.
+• Rotación automática: activa el cambio programado con intervalos de 15 minutos a 24 horas, en orden o aleatorio. Pausa o reanuda la rotación cuando quieras.
+• Pantalla de bloqueo: aplica opcionalmente el mismo fondo al escritorio y a la pantalla de bloqueo.
+• Widget, atajos y mosaico de ajustes rápidos: un widget compacto de 3x1 muestra el fondo actual y permite aplicar el siguiente o cambiar de álbum sin abrir la app. Los atajos al mantener pulsado el icono permiten cambiar el fondo, elegir álbum o abrir la copia de seguridad, y el mosaico de ajustes rápidos aplica el siguiente fondo.
+• Copia de seguridad y restauración: exporta álbumes, fotos originales, fondos recortados y todos los ajustes en un único archivo ZIP mediante el selector de archivos del sistema, y restáuralo después en el mismo u otro dispositivo.
+
+Personalización de la interfaz
+
+Rotafondo incluye una sección de apariencia propia, no solo un color de acento:
+• Tema Sistema, Claro u Oscuro.
+• Color dinámico Material You en Android 12 o superior.
+• Tono de acento personalizado con deslizador y muestras predefinidas.
+• Modo AMOLED con negro puro en el tema oscuro.
+• Tres estilos de bordes (Suaves, Redondeados, Compactos).
+• Cuadrícula de álbumes de dos o tres columnas.
+• Restablecimiento de toda la apariencia con un toque.
+
+Privacidad y permisos
+
+Rotafondo funciona completamente sin conexión. No solicita el permiso INTERNET y no incluye anuncios, rastreadores ni telemetría. Todos los álbumes, fotos y preferencias permanecen en tu dispositivo. Los archivos de copia de seguridad solo se escriben donde tú elijas con el selector de archivos del sistema.
+
+El único permiso visible para el usuario es SET_WALLPAPER. Para la rotación programada, WorkManager declara algunos permisos internos: WAKE_LOCK, RECEIVE_BOOT_COMPLETED, ACCESS_NETWORK_STATE (solo estado de red, sin acceso a Internet) y FOREGROUND_SERVICE. Nunca se usan para rastreo ni publicidad.
+
+Libre y de código abierto
+
+Rotafondo es software libre publicado bajo la Licencia Pública General GNU v3.0 o posterior. El código fuente, las instrucciones de compilación y el seguimiento de incidencias están disponibles en el repositorio del proyecto. Está desarrollado con Kotlin, Jetpack Compose, Material 3 y WorkManager, usando únicamente bibliotecas libres y de código abierto.
+
+Requiere Android 8.0 o superior.

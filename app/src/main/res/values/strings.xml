@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rotafondo</string>
+    <string name="switch_album">Cambiar álbum</string>
+    <string name="widget_name">Rotafondo</string>
+    <string name="widget_description">Cambia de fondo o de álbum sin abrir la app</string>
+    <string name="widget_next">Siguiente fondo</string>
+    <string name="widget_album">Cambiar álbum</string>
+    <string name="widget_thumb">Fondo actual</string>
+    <string name="tile_label">Siguiente</string>
+    <string name="shortcut_next">Siguiente fondo</string>
+    <string name="shortcut_next_long">Cambiar al siguiente fondo</string>
+    <string name="shortcut_album">Cambiar álbum</string>
+    <string name="shortcut_album_long">Elegir el álbum activo</string>
+    <string name="shortcut_backup">Copia de seguridad</string>
+    <string name="shortcut_backup_long">Crear o restaurar una copia</string>
+</resources>

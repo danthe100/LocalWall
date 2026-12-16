@@ -1,0 +1,34 @@
+Rotafondo keeps your home screen fresh by rotating wallpapers from the albums you choose. Organize your favorite photos into collections, crop them to fit your screen and switch wallpaper automatically or with a single tap.
+
+Main features
+
+• Albums and photos: create as many albums as you want and add photos from your device. Originals are stored inside the app and can be managed at any time.
+• Screen-fit wallpapers: every wallpaper is rendered at your screen's real resolution, honoring EXIF orientation. Choose Fill to crop the photo or Fit to show the whole image with a blurred, darkened background filling the edges.
+• Finishing effects: add a dark veil, blur and vignette to keep icons and widgets readable. Effects are previewed in real time and can be applied to the current wallpaper immediately.
+• Automatic rotation: enable scheduled rotation with intervals from 15 minutes to 24 hours, in order or shuffled. Pause or resume it at any time.
+• Lock screen: optionally apply the same wallpaper to both the home screen and the lock screen.
+• Widget, shortcuts and Quick Settings tile: a compact 3x1 home screen widget shows the current wallpaper and lets you apply the next one or switch album without opening the app. Long-press shortcuts allow changing the wallpaper, choosing an album or opening backup, and a Quick Settings tile applies the next wallpaper.
+• Backup and restore: export albums, original photos, cropped wallpapers and all settings into a single ZIP file through the system file picker, and restore it later on the same or another device.
+
+Make it yours
+
+Rotafondo includes a dedicated appearance section, not just a single accent color:
+• System, light or dark theme.
+• Material You dynamic color on Android 12 and newer.
+• Custom accent hue with a slider and preset swatches.
+• AMOLED mode with pure black backgrounds in dark theme.
+• Three corner styles (soft, rounded, compact).
+• Two or three columns for the album grid.
+• A one-tap reset of all appearance settings.
+
+Privacy and permissions
+
+Rotafondo works completely offline. It does not request the INTERNET permission and contains no ads, trackers or telemetry. All albums, photos and preferences stay on your device. Backup files are only written where you choose with the system file picker.
+
+The only user-facing permission is SET_WALLPAPER. For scheduled rotation, WorkManager declares a few internal permissions: WAKE_LOCK, RECEIVE_BOOT_COMPLETED, ACCESS_NETWORK_STATE (network state only, not internet access) and FOREGROUND_SERVICE. They are never used for tracking or advertising.
+
+Free and open source
+
+Rotafondo is free software released under the GNU General Public License v3.0 or later. Source code, build instructions and issue tracking are available in the project repository. It is built with Kotlin, Jetpack Compose, Material 3 and WorkManager, using only free and open-source libraries.
+
+Requires Android 8.0 or newer.

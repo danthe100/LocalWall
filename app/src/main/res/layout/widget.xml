@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/widget_thumb"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="@drawable/widget_thumb_bg"
+        android:contentDescription="@string/widget_thumb"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_photo_placeholder" />
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <ImageButton
+        android:id="@+id/widget_next"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_button_bg"
+        android:contentDescription="@string/widget_next"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_next" />
+
+    <ImageButton
+        android:id="@+id/widget_album"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_button_bg"
+        android:contentDescription="@string/widget_album"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_album" />
+</LinearLayout>
