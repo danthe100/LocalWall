@@ -23,6 +23,7 @@
 
 - Crea, renombra y elimina álbumes.
 - Importa una o varias fotos a la vez desde el selector del sistema.
+- **Recortar a pantalla:** pulsa «Recortar», elige una foto y encuadra con arrastre y zoom la sección que quieres destacar. El recorte se guarda como una imagen nueva del álbum con el tamaño exacto de la pantalla (por ejemplo, 750 × 1334 px).
 - Los originales se guardan dentro de la app (`files/albums/images/`) y los recortes generados se guardan en `files/albums/cropped/`.
 - Elimina fotos individuales con confirmación.
 - Selecciona una foto para aplicarla como fondo o pulsa «Aplicar fondo» para la siguiente del álbum activo.
@@ -44,7 +45,7 @@
 
 ### Widget, atajos y mosaico
 
-- **Widget 3x1** con miniatura del fondo actual y botones para aplicar el siguiente fondo o cambiar de álbum sin abrir la app.
+- **Widget 3x1 transparente** con botones para aplicar el siguiente fondo o cambiar de álbum sin abrir la app. No muestra miniaturas ni panel de fondo, para no tapar los detalles del fondo de pantalla.
 - **Atajos estáticos** al mantener pulsado el icono de la app: siguiente fondo, cambiar álbum y copia de seguridad.
 - **Mosaico de ajustes rápidos** («Siguiente») que aplica el siguiente fondo.
 - La actividad de cambio de álbum es translúcida y compacta, pensada para usarse desde el widget o los atajos.
@@ -132,13 +133,14 @@ app/src/main/java/com/rotafondo/app/
 │   └── BackupManager.kt   # creación, preparación y restauración de copias ZIP
 ├── wallpaper/
 │   ├── WallpaperEngine.kt # renderizado, recorte, efectos y aplicación del fondo
+│   ├── ImageCrop.kt       # recorte interactivo a tamaño de pantalla
 │   ├── RotationScheduler.kt
 │   └── RotationWorker.kt
 ├── widget/RotafondoWidgetProvider.kt
 └── ui/
     ├── MainViewModel.kt, RotafondoRoot.kt, ImageLoader.kt
     ├── components/Common.kt
-    ├── screens/           # Inicio, Álbumes, detalle, Copia, Ajustes, Apariencia, Efectos
+    ├── screens/           # Inicio, Álbumes, detalle, editor de recorte, Copia, Ajustes, Apariencia, Efectos
     └── theme/Theme.kt
 
 fastlane/metadata/android/

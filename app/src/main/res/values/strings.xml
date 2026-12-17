@@ -6,7 +6,6 @@
     <string name="widget_description">Cambia de fondo o de álbum sin abrir la app</string>
     <string name="widget_next">Siguiente fondo</string>
     <string name="widget_album">Cambiar álbum</string>
-    <string name="widget_thumb">Fondo actual</string>
     <string name="tile_label">Siguiente</string>
     <string name="shortcut_next">Siguiente fondo</string>
     <string name="shortcut_next_long">Cambiar al siguiente fondo</string>

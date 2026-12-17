@@ -2,6 +2,7 @@ package com.rotafondo.app.data
 
 import android.content.ContentResolver
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -237,6 +238,54 @@ class AlbumStore(context: Context) {
             }
         }
         return ImportSummary(added.size, failed)
+    }
+
+    fun importRenderedImage(albumId: String, bitmap: Bitmap): WallpaperImage? {
+        if (_library.value.album(albumId) == null) return null
+        val id = UUID.randomUUID().toString()
+        val fileName = "$id.jpg"
+        val target = File(imagesDir, fileName)
+        val part = File(imagesDir, "$fileName.part")
+        imagesDir.mkdirs()
+        try {
+            FileOutputStream(part).use { out ->
+                if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)) {
+                    throw IOException("No se pudo guardar el recorte")
+                }
+            }
+            if (part.length() <= 0L) throw IOException("No se pudo guardar el recorte")
+            if (!part.renameTo(target)) {
+                part.copyTo(target, overwrite = true)
+                part.delete()
+            }
+        } catch (t: Throwable) {
+            runCatching { part.delete() }
+            runCatching { target.delete() }
+            throw t
+        }
+        val image = WallpaperImage(
+            id = id,
+            albumId = albumId,
+            fileName = fileName,
+            addedAt = System.currentTimeMillis(),
+            width = bitmap.width,
+            height = bitmap.height
+        )
+        var saved = false
+        synchronized(lock) {
+            val current = _library.value
+            if (current.album(albumId) != null) {
+                val updated = current.copy(images = current.images + image)
+                _library.value = updated
+                persist(updated)
+                saved = true
+            }
+        }
+        if (!saved) {
+            runCatching { target.delete() }
+            return null
+        }
+        return image
     }
 
     fun deleteImage(imageId: String): WallpaperImage? {

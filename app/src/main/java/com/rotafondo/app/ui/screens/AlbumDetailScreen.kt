@@ -1,5 +1,6 @@
 package com.rotafondo.app.ui.screens
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
@@ -68,6 +70,13 @@ fun AlbumDetailScreen(
     ) { uris ->
         if (uris.isNotEmpty()) vm.importImages(albumId, uris)
     }
+    val (screenWidth, screenHeight) = remember { vm.screenSize() }
+    var cropSource by remember { mutableStateOf<Uri?>(null) }
+    val cropPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) cropSource = uri
+    }
     var deleteTarget by remember { mutableStateOf<WallpaperImage?>(null) }
 
     val album = library.album(albumId)
@@ -93,7 +102,7 @@ fun AlbumDetailScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Button(
@@ -113,12 +122,36 @@ fun AlbumDetailScreen(
                 Text("Añadir fotos", maxLines = 1)
             }
             FilledTonalButton(
+                onClick = { cropPicker.launch("image/*") },
+                enabled = busy == null,
+                shape = MaterialTheme.shapes.large,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Crop,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text("Recortar", maxLines = 1)
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+        ) {
+            FilledTonalButton(
                 onClick = {
                     if (isActive) vm.applyNext() else vm.setActiveAlbum(albumId)
                 },
                 enabled = busy == null,
                 shape = MaterialTheme.shapes.large,
-                modifier = Modifier.height(48.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
             ) {
                 Icon(
                     imageVector = if (isActive) Icons.Rounded.Refresh else Icons.Rounded.Check,
@@ -140,7 +173,7 @@ fun AlbumDetailScreen(
                 EmptyState(
                     icon = Icons.Rounded.PhotoLibrary,
                     title = "Este álbum está vacío",
-                    message = "Añade fotos desde tu dispositivo. Se guardarán dentro de Rotafondo y se recortarán al tamaño de tu pantalla.",
+                    message = "Añade fotos desde tu dispositivo o crea un recorte a pantalla. Se guardarán dentro de Rotafondo y se ajustarán al tamaño de tu pantalla.",
                     actionLabel = "Añadir fotos",
                     onAction = { picker.launch("image/*") },
                     modifier = Modifier.padding(bottom = 40.dp)
@@ -164,6 +197,19 @@ fun AlbumDetailScreen(
                 }
             }
         }
+    }
+
+    cropSource?.let { uri ->
+        CropEditorDialog(
+            sourceUri = uri,
+            screenWidth = screenWidth,
+            screenHeight = screenHeight,
+            onDismiss = { cropSource = null },
+            onConfirm = { centerX, centerY, zoom ->
+                vm.importCroppedImage(albumId, uri, centerX, centerY, zoom)
+                cropSource = null
+            }
+        )
     }
 
     deleteTarget?.let { target ->

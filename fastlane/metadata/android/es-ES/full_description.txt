@@ -2,12 +2,12 @@ Rotafondo mantiene tu pantalla de inicio siempre fresca rotando los fondos de lo
 
 Funciones principales
 
-• Álbumes y fotos: crea todos los álbumes que quieras y añade fotos desde tu dispositivo. Los originales se guardan dentro de la app y puedes gestionarlos en cualquier momento.
+• Álbumes y fotos: crea todos los álbumes que quieras y añade fotos desde tu dispositivo. Los originales se guardan dentro de la app y puedes gestionarlos en cualquier momento. Con la opción Recortar eliges una foto, encuadras con arrastre y zoom la sección que quieres destacar y la guardas como una imagen nueva al tamaño exacto de tu pantalla.
 • Fondos ajustados a la pantalla: cada fondo se genera a la resolución real de tu pantalla, respetando la orientación EXIF. Elige Rellenar para recortar la foto o Ajustar para mostrar la imagen completa con los bordes cubiertos por una copia desenfocada.
 • Efectos: añade un oscurecido, desenfoque y viñeta para que los iconos y widgets se lean mejor. Los efectos se previsualizan en tiempo real y se pueden aplicar al fondo actual al instante.
 • Rotación automática: activa el cambio programado con intervalos de 15 minutos a 24 horas, en orden o aleatorio. Pausa o reanuda la rotación cuando quieras.
 • Pantalla de bloqueo: aplica opcionalmente el mismo fondo al escritorio y a la pantalla de bloqueo.
-• Widget, atajos y mosaico de ajustes rápidos: un widget compacto de 3x1 muestra el fondo actual y permite aplicar el siguiente o cambiar de álbum sin abrir la app. Los atajos al mantener pulsado el icono permiten cambiar el fondo, elegir álbum o abrir la copia de seguridad, y el mosaico de ajustes rápidos aplica el siguiente fondo.
+• Widget, atajos y mosaico de ajustes rápidos: un widget compacto y transparente de 3x1 permite aplicar el siguiente fondo o cambiar de álbum sin abrir la app, sin tapar el fondo de pantalla. Los atajos al mantener pulsado el icono permiten cambiar el fondo, elegir álbum o abrir la copia de seguridad, y el mosaico de ajustes rápidos aplica el siguiente fondo.
 • Copia de seguridad y restauración: exporta álbumes, fotos originales, fondos recortados y todos los ajustes en un único archivo ZIP mediante el selector de archivos del sistema, y restáuralo después en el mismo u otro dispositivo.
 
 Personalización de la interfaz

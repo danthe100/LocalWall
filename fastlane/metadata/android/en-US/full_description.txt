@@ -2,12 +2,12 @@ Rotafondo keeps your home screen fresh by rotating wallpapers from the albums yo
 
 Main features
 
-• Albums and photos: create as many albums as you want and add photos from your device. Originals are stored inside the app and can be managed at any time.
+• Albums and photos: create as many albums as you want and add photos from your device. Originals are stored inside the app and can be managed at any time. With the Crop option you can pick a photo, pan and zoom to highlight the section you want and save it as a new screen-sized image.
 • Screen-fit wallpapers: every wallpaper is rendered at your screen's real resolution, honoring EXIF orientation. Choose Fill to crop the photo or Fit to show the whole image with a blurred, darkened background filling the edges.
 • Finishing effects: add a dark veil, blur and vignette to keep icons and widgets readable. Effects are previewed in real time and can be applied to the current wallpaper immediately.
 • Automatic rotation: enable scheduled rotation with intervals from 15 minutes to 24 hours, in order or shuffled. Pause or resume it at any time.
 • Lock screen: optionally apply the same wallpaper to both the home screen and the lock screen.
-• Widget, shortcuts and Quick Settings tile: a compact 3x1 home screen widget shows the current wallpaper and lets you apply the next one or switch album without opening the app. Long-press shortcuts allow changing the wallpaper, choosing an album or opening backup, and a Quick Settings tile applies the next wallpaper.
+• Widget, shortcuts and Quick Settings tile: a compact, transparent 3x1 home screen widget lets you apply the next wallpaper or switch album without opening the app, without covering wallpaper details. Long-press shortcuts allow changing the wallpaper, choosing an album or opening backup, and a Quick Settings tile applies the next wallpaper.
 • Backup and restore: export albums, original photos, cropped wallpapers and all settings into a single ZIP file through the system file picker, and restore it later on the same or another device.
 
 Make it yours

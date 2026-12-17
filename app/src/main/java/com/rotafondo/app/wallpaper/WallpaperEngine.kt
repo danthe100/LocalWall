@@ -219,7 +219,7 @@ object WallpaperEngine {
         }
     }
 
-    private fun screenSize(context: Context): Pair<Int, Int> {
+    fun screenSize(context: Context): Pair<Int, Int> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val wm = context.getSystemService(WindowManager::class.java)
             val bounds = wm?.maximumWindowMetrics?.bounds

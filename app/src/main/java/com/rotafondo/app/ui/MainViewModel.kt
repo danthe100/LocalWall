@@ -1,5 +1,6 @@
 package com.rotafondo.app.ui
 
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Process
 import androidx.lifecycle.ViewModel
@@ -12,6 +13,7 @@ import com.rotafondo.app.data.BackupManager
 import com.rotafondo.app.data.CornerStyle
 import com.rotafondo.app.data.ScaleMode
 import com.rotafondo.app.data.ThemeMode
+import com.rotafondo.app.wallpaper.ImageCrop
 import com.rotafondo.app.wallpaper.RotationScheduler
 import com.rotafondo.app.wallpaper.WallpaperEngine
 import com.rotafondo.app.widget.RotafondoWidgetProvider
@@ -145,6 +147,43 @@ class MainViewModel(private val app: RotafondoApp) : ViewModel() {
                 else -> "Se añadieron ${summary.added} imágenes · ${summary.failed} con error"
             }
             notify(text)
+        }
+    }
+
+    fun screenSize(): Pair<Int, Int> = WallpaperEngine.screenSize(app)
+
+    fun importCroppedImage(
+        albumId: String,
+        uri: Uri,
+        centerX: Float,
+        centerY: Float,
+        zoom: Float
+    ) {
+        launchBusy("Recortando imagen…") {
+            val (w, h) = WallpaperEngine.screenSize(app)
+            val spec = ImageCrop.CropSpec(
+                outputWidth = w,
+                outputHeight = h,
+                centerX = centerX,
+                centerY = centerY,
+                zoom = zoom
+            )
+            var temp: File? = null
+            var rendered: Bitmap? = null
+            try {
+                temp = ImageCrop.copyToCache(app, uri)
+                rendered = ImageCrop.render(temp, spec)
+                val saved = app.albums.importRenderedImage(albumId, rendered)
+                    ?: throw java.io.IOException("El álbum ya no existe")
+                val s = app.prefs.state.value
+                if (s.activeAlbumId == null || app.albums.library.value.album(s.activeAlbumId) == null) {
+                    app.prefs.update { it.copy(activeAlbumId = albumId) }
+                }
+                notify("Recorte añadido al álbum (${saved.width}×${saved.height})")
+            } finally {
+                rendered?.recycle()
+                runCatching { temp?.delete() }
+            }
         }
     }
 
