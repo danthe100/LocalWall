@@ -5,53 +5,78 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Photo card frame -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M43,28h22a12,12 0 0 1 12,12v30a12,12 0 0 1 -12,12h-22a12,12 0 0 1 -12,-12v-30a12,12 0 0 1 12,-12z" />
-    <!-- Inner photo -->
-    <path android:pathData="M44,33h20a8,8 0 0 1 8,8v28a8,8 0 0 1 -8,8h-20a8,8 0 0 1 -8,-8v-28a8,8 0 0 1 8,-8z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="72"
-                android:endY="77"
-                android:startX="36"
-                android:startY="33"
-                android:type="linear">
-                <item android:color="#FF7CDBFF" android:offset="0" />
-                <item android:color="#FF5A7BFF" android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!-- Sun -->
-    <path
-        android:fillColor="#FFFFD166"
-        android:pathData="M63,43m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
-    <!-- Mountains -->
-    <path android:pathData="M36,68L47,54L55,63L62,56L72,67V69A8,8 0 0 1 64,77H44A8,8 0 0 1 36,69Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="68"
-                android:endY="77"
-                android:startX="40"
-                android:startY="54"
-                android:type="linear">
-                <item android:color="#FF34E2BC" android:offset="0" />
-                <item android:color="#FF0AA3A0" android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!-- Rotate badge -->
-    <path
-        android:fillColor="#FF2F25C4"
-        android:pathData="M72,73m-9.5,0a9.5,9.5 0,1 1,19 0a9.5,9.5 0,1 1,-19 0" />
     <group
-        android:scaleX="0.55"
-        android:scaleY="0.55"
-        android:translateX="65.4"
-        android:translateY="66.7">
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.86"
+        android:scaleY="0.86">
+        <!-- Back photo card -->
+        <group
+            android:pivotX="54"
+            android:pivotY="53"
+            android:rotation="-13">
+            <path
+                android:fillColor="#26FFFFFF"
+                android:pathData="M35,31h18a8,8 0 0 1 8,8v26a8,8 0 0 1 -8,8h-18a8,8 0 0 1 -8,-8v-26a8,8 0 0 1 8,-8z"
+                android:strokeColor="#B3CCFBF1"
+                android:strokeWidth="2.2" />
+        </group>
+        <!-- Front photo card -->
+        <group
+            android:pivotX="54"
+            android:pivotY="53"
+            android:rotation="7">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M44,31h18a9,9 0 0 1 9,9v26a9,9 0 0 1 -9,9h-18a9,9 0 0 1 -9,-9v-26a9,9 0 0 1 9,-9z" />
+            <path android:pathData="M44,34h18a6,6 0 0 1 6,6v26a6,6 0 0 1 -6,6h-18a6,6 0 0 1 -6,-6v-26a6,6 0 0 1 6,-6z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:endX="68"
+                        android:endY="72"
+                        android:startX="38"
+                        android:startY="34"
+                        android:type="linear">
+                        <item android:color="#FFBAE6FD" android:offset="0" />
+                        <item android:color="#FF60A5FA" android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <group>
+                <clip-path android:pathData="M44,34h18a6,6 0 0 1 6,6v26a6,6 0 0 1 -6,6h-18a6,6 0 0 1 -6,-6v-26a6,6 0 0 1 6,-6z" />
+                <path
+                    android:fillColor="#FFFDE68A"
+                    android:pathData="M61,45m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
+                <path android:pathData="M36,71L47,55L54,63L61,55L72,68V74H36Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:endX="68"
+                            android:endY="72"
+                            android:startX="38"
+                            android:startY="55"
+                            android:type="linear">
+                            <item android:color="#FF5EEAD4" android:offset="0" />
+                            <item android:color="#FF0F766E" android:offset="1" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path
+                    android:fillColor="#A6115E59"
+                    android:pathData="M36,74L46,63L53,70L59,64L72,74Z" />
+            </group>
+        </group>
+        <!-- Rotation badge -->
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z" />
+            android:pathData="M74,73m-10.5,0a10.5,10.5 0,1 1,21 0a10.5,10.5 0,1 1,-21 0" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M74,66.5A6.5,6.5 0,1 0,80.4,70.4"
+            android:strokeColor="#FF0F766E"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.5" />
+        <path
+            android:fillColor="#FF0F766E"
+            android:pathData="M80.1,65L82.9,71.5L75.7,71.3Z" />
     </group>
 </vector>

@@ -101,8 +101,6 @@ fun SettingsScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
                 AboutRow(label = "Privacidad", value = "100 % local")
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
-                AboutRow(label = "Anuncios y rastreo", value = "Ninguno")
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
                 AboutRow(label = "Permisos", value = "Solo cambiar el fondo")
             }
 
