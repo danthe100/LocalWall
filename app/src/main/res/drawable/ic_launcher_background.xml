@@ -13,16 +13,16 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#FF1BB58A" android:offset="0" />
-                <item android:color="#FF0E8A6B" android:offset="0.55" />
-                <item android:color="#FF075142" android:offset="1" />
+                <item android:color="#FF6A5CFF" android:offset="0" />
+                <item android:color="#FF4537DB" android:offset="0.55" />
+                <item android:color="#FF231A86" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>
     <path
-        android:fillColor="#1FFFFFFF"
-        android:pathData="M88,14m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+        android:fillColor="#1AFFFFFF"
+        android:pathData="M88,14m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
     <path
-        android:fillColor="#14FFFFFF"
-        android:pathData="M14,96m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+        android:fillColor="#12FFFFFF"
+        android:pathData="M14,96m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
 </vector>

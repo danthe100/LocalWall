@@ -16,11 +16,11 @@ val hasReleaseKeystore = keystorePropsFile.exists() &&
     keystoreProps.getProperty("storeFile")?.isNotBlank() == true
 
 android {
-    namespace = "com.rotafondo.app"
+    namespace = "app.localwall.hdanlabs.android"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.rotafondo.app"
+        applicationId = "app.localwall.hdanlabs.android"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

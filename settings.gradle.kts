@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Rotafondo"
+rootProject.name = "LocalWall"
 include(":app")

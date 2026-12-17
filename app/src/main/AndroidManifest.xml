@@ -4,14 +4,14 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <application
-        android:name=".RotafondoApp"
+        android:name=".LocalWallApp"
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Rotafondo">
+        android:theme="@style/Theme.LocalWall">
 
         <activity
             android:name=".MainActivity"
@@ -22,11 +22,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
             <intent-filter>
-                <action android:name="com.rotafondo.app.action.OPEN_BACKUP" />
+                <action android:name="app.localwall.hdanlabs.android.action.OPEN_BACKUP" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data
                     android:host="tab"
-                    android:scheme="rotafondo" />
+                    android:scheme="localwall" />
             </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"
@@ -39,7 +39,7 @@
             android:exported="true"
             android:label="@string/switch_album"
             android:taskAffinity=""
-            android:theme="@style/Theme.Rotafondo.Translucent" />
+            android:theme="@style/Theme.LocalWall.Translucent" />
 
         <activity
             android:name=".ShortcutNextActivity"
@@ -47,10 +47,10 @@
             android:exported="true"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.Rotafondo.Translucent" />
+            android:theme="@style/Theme.LocalWall.Translucent" />
 
         <receiver
-            android:name=".widget.RotafondoWidgetProvider"
+            android:name=".widget.LocalWallWidgetProvider"
             android:exported="true"
             android:label="@string/widget_name">
             <intent-filter>
@@ -62,7 +62,7 @@
         </receiver>
 
         <service
-            android:name=".QuickTileService"
+            android:name=".LocalWallTileService"
             android:exported="true"
             android:icon="@drawable/ic_tile"
             android:label="@string/tile_label"

@@ -7,9 +7,9 @@
         android:shortcutLongLabel="@string/shortcut_next_long"
         android:shortcutShortLabel="@string/shortcut_next">
         <intent
-            android:action="com.rotafondo.app.action.NEXT"
-            android:targetClass="com.rotafondo.app.ShortcutNextActivity"
-            android:targetPackage="com.rotafondo.app" />
+            android:action="app.localwall.hdanlabs.android.action.NEXT"
+            android:targetClass="app.localwall.hdanlabs.android.ShortcutNextActivity"
+            android:targetPackage="app.localwall.hdanlabs.android" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -18,9 +18,9 @@
         android:shortcutLongLabel="@string/shortcut_album_long"
         android:shortcutShortLabel="@string/shortcut_album">
         <intent
-            android:action="com.rotafondo.app.action.SWITCH_ALBUM"
-            android:targetClass="com.rotafondo.app.AlbumSwitchActivity"
-            android:targetPackage="com.rotafondo.app" />
+            android:action="app.localwall.hdanlabs.android.action.SWITCH_ALBUM"
+            android:targetClass="app.localwall.hdanlabs.android.AlbumSwitchActivity"
+            android:targetPackage="app.localwall.hdanlabs.android" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -29,9 +29,9 @@
         android:shortcutLongLabel="@string/shortcut_backup_long"
         android:shortcutShortLabel="@string/shortcut_backup">
         <intent
-            android:action="com.rotafondo.app.action.OPEN_BACKUP"
-            android:data="rotafondo://tab/backup"
-            android:targetClass="com.rotafondo.app.MainActivity"
-            android:targetPackage="com.rotafondo.app" />
+            android:action="app.localwall.hdanlabs.android.action.OPEN_BACKUP"
+            android:data="localwall://tab/backup"
+            android:targetClass="app.localwall.hdanlabs.android.MainActivity"
+            android:targetPackage="app.localwall.hdanlabs.android" />
     </shortcut>
 </shortcuts>

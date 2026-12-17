@@ -1,1 +1,1 @@
-First release of Rotafondo.
+First release of LocalWall: wallpaper albums, screen-fit crop, transparent widget and fully offline local operation.

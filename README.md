@@ -1,10 +1,13 @@
-# Rotafondo
+# LocalWall
 
-**Rotafondo** es una aplicación Android libre y de código abierto para rotar fondos de pantalla organizados por álbumes. Recorta tus fotos al tamaño real de la pantalla, aplica efectos de legibilidad, programa cambios automáticos y controla la rotación desde un widget, atajos directos o el mosaico de ajustes rápidos.
+**LocalWall** es una aplicación Android local y privada para rotar fondos de pantalla organizados por álbumes. Tus fotos, tus fondos, tú decides: recorta tus fotos al tamaño real de la pantalla, aplica efectos de legibilidad, programa cambios automáticos y controla la rotación desde un widget, atajos directos o el mosaico de ajustes rápidos. Todo funciona sin conexión y tus datos permanecen en tu dispositivo.
 
-- **Paquete:** `com.rotafondo.app`
+- **Paquete:** `app.localwall.hdanlabs.android`
+- **Categoría:** Personalización (F-Droid: `Wallpaper`, opcionalmente `Theming`)
+- **Eslogan:** «Tus fotos. Tus fondos. Tú decides.»
 - **Versión:** 1.0.0 (versionCode 1)
 - **Requisitos:** Android 8.0 o superior (API 26+); compilada con compileSdk/targetSdk 35
+- **Apoyar el proyecto:** [Ko-fi](https://ko-fi.com/danthe100)
 - **Licencia:** GNU General Public License v3.0 o posterior (ver [LICENSE](LICENSE))
 
 ## Capturas
@@ -66,13 +69,13 @@ La interfaz está construida con Jetpack Compose y Material 3.
 
 ### Copia de seguridad y restauración
 
-- **Crear copia:** genera un único archivo ZIP con `backup.json`, los álbumes y fotos originales, los fondos recortados y las preferencias (`shared_prefs/rota_prefs.xml`).
-- **Restaurar:** selecciona un ZIP desde el selector de archivos. La restauración se prepara y se aplica al reiniciar el proceso de la app; al volver a abrir Rotafondo, los álbumes, fotos y ajustes quedan restaurados.
+- **Crear copia:** genera un único archivo ZIP con `backup.json`, los álbumes y fotos originales, los fondos recortados y las preferencias (`shared_prefs/localwall_prefs.xml`).
+- **Restaurar:** selecciona un ZIP desde el selector de archivos. La restauración se prepara y se aplica al reiniciar el proceso de la app; al volver a abrir LocalWall, los álbumes, fotos y ajustes quedan restaurados.
 - El formato de copia es abierto y sencillo de inspeccionar: JSON para los metadatos y las imágenes JPEG originales.
 
 ## Privacidad y permisos
 
-- **Sin conexión:** Rotafondo no declara el permiso `INTERNET`.
+- **Sin conexión:** LocalWall no declara el permiso `INTERNET`.
 - **Sin anuncios, rastreadores ni telemetría.**
 - **Permiso principal:** `android.permission.SET_WALLPAPER`, necesario para cambiar el fondo de pantalla.
 - **Permisos internos de WorkManager:** la rotación programada utiliza WorkManager, que declara `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `ACCESS_NETWORK_STATE` (solo consulta el estado de red; no concede acceso a Internet) y `FOREGROUND_SERVICE`. No se emplean para rastreo ni publicidad.
@@ -112,9 +115,9 @@ sdk.dir=/ruta/al/android-sdk
 Sin `keystore.properties`, Gradle genera un APK release sin firmar (adecuado para F-Droid, que compila y firma desde el código fuente). Para firmar localmente, crea un `keystore.properties` en la raíz del proyecto (está ignorado por Git):
 
 ```properties
-storeFile=/ruta/fuera/del/repo/rotafondo-release.jks
+storeFile=/ruta/fuera/del/repo/localwall-release.jks
 storePassword=...
-keyAlias=rotafondo
+keyAlias=localwall
 keyPassword=...
 ```
 
@@ -123,9 +126,9 @@ El archivo `keystore.properties`, los `.jks`/`.keystore` y los APK están inclui
 ## Estructura del proyecto
 
 ```text
-app/src/main/java/com/rotafondo/app/
-├── MainActivity.kt, AlbumSwitchActivity.kt, ShortcutNextActivity.kt, QuickTileService.kt
-├── RotafondoApp.kt
+app/src/main/java/app/localwall/hdanlabs/android/
+├── MainActivity.kt, AlbumSwitchActivity.kt, ShortcutNextActivity.kt, LocalWallTileService.kt
+├── LocalWallApp.kt
 ├── data/
 │   ├── Models.kt          # modelos de álbumes, imágenes y ajustes
 │   ├── Prefs.kt           # SharedPreferences + StateFlow
@@ -136,9 +139,9 @@ app/src/main/java/com/rotafondo/app/
 │   ├── ImageCrop.kt       # recorte interactivo a tamaño de pantalla
 │   ├── RotationScheduler.kt
 │   └── RotationWorker.kt
-├── widget/RotafondoWidgetProvider.kt
+├── widget/LocalWallWidgetProvider.kt
 └── ui/
-    ├── MainViewModel.kt, RotafondoRoot.kt, ImageLoader.kt
+    ├── MainViewModel.kt, LocalWallRoot.kt, ImageLoader.kt
     ├── components/Common.kt
     ├── screens/           # Inicio, Álbumes, detalle, editor de recorte, Copia, Ajustes, Apariencia, Efectos
     └── theme/Theme.kt
@@ -150,7 +153,7 @@ fastlane/metadata/android/
 
 ## Dependencias
 
-Solo se utilizan bibliotecas libres y de código abierto bajo licencias permisivas (Apache 2.0), entre otras:
+Solo se utilizan bibliotecas con licencias permisivas (Apache 2.0), entre otras:
 
 - Kotlin, Kotlin Coroutines
 - Jetpack Compose (UI, Foundation, Material 3, Material Icons Extended)
@@ -159,12 +162,14 @@ Solo se utilizan bibliotecas libres y de código abierto bajo licencias permisiv
 
 No se incluyen servicios de Google Play, dependencias propietarias ni bibliotecas de rastreo.
 
-## F-Droid
+## Apoyar el proyecto
 
-El directorio `fastlane/metadata/android/` contiene los metadatos y capturas para F-Droid en inglés (`en-US`) y español (`es-ES`). Para publicar en F-Droid se puede enviar una solicitud de inclusión (merge request) al repositorio `fdroiddata` apuntando a este repositorio y a la etiqueta de la versión.
+Si LocalWall te resulta útil, puedes invitar un café al desarrollador en [ko-fi.com/danthe100](https://ko-fi.com/danthe100). La app también incluye un botón **«Apoyar en Ko-fi»** en Inicio y Ajustes.
+
+## Publicación
+
+El directorio `fastlane/metadata/android/` contiene título, descripciones, changelog y capturas en inglés (`en-US`) y español (`es-ES`). La categoría de la ficha es Personalización; en F-Droid se corresponde con `Wallpaper` (y opcionalmente `Theming`).
 
 ## Licencia
 
-Rotafondo es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o cualquier versión posterior.
-
-Este programa se distribuye con la esperanza de que sea útil, pero **sin ninguna garantía**, ni siquiera la garantía implícita de comerciabilidad o idoneidad para un fin determinado. Consulta el archivo [LICENSE](LICENSE) para el texto completo.
+Consulta el archivo [LICENSE](LICENSE) para el texto completo de la Licencia Pública General GNU v3.0 o posterior.

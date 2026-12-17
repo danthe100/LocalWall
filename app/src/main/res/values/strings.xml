@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rotafondo</string>
+    <string name="app_name">LocalWall</string>
     <string name="switch_album">Cambiar álbum</string>
-    <string name="widget_name">Rotafondo</string>
+    <string name="widget_name">LocalWall</string>
     <string name="widget_description">Cambia de fondo o de álbum sin abrir la app</string>
     <string name="widget_next">Siguiente fondo</string>
     <string name="widget_album">Cambiar álbum</string>

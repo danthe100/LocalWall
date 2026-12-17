@@ -1,4 +1,4 @@
-Rotafondo keeps your home screen fresh by rotating wallpapers from the albums you choose. Organize your favorite photos into collections, crop them to fit your screen and switch wallpaper automatically or with a single tap.
+LocalWall keeps your home screen fresh by rotating wallpapers from the albums you choose. Your photos, your wallpapers, you decide: organize your favorite photos into collections, crop them to fit your screen and switch wallpaper automatically or with a single tap. Everything works offline and your data stays on your device.
 
 Main features
 
@@ -12,7 +12,7 @@ Main features
 
 Make it yours
 
-Rotafondo includes a dedicated appearance section, not just a single accent color:
+LocalWall includes a dedicated appearance section, not just a single accent color:
 • System, light or dark theme.
 • Material You dynamic color on Android 12 and newer.
 • Custom accent hue with a slider and preset swatches.
@@ -23,12 +23,12 @@ Rotafondo includes a dedicated appearance section, not just a single accent colo
 
 Privacy and permissions
 
-Rotafondo works completely offline. It does not request the INTERNET permission and contains no ads, trackers or telemetry. All albums, photos and preferences stay on your device. Backup files are only written where you choose with the system file picker.
+LocalWall works completely offline. It does not request the INTERNET permission and contains no ads, trackers or telemetry. All albums, photos and preferences stay on your device. Backup files are only written where you choose with the system file picker.
 
 The only user-facing permission is SET_WALLPAPER. For scheduled rotation, WorkManager declares a few internal permissions: WAKE_LOCK, RECEIVE_BOOT_COMPLETED, ACCESS_NETWORK_STATE (network state only, not internet access) and FOREGROUND_SERVICE. They are never used for tracking or advertising.
 
-Free and open source
+Support the project
 
-Rotafondo is free software released under the GNU General Public License v3.0 or later. Source code, build instructions and issue tracking are available in the project repository. It is built with Kotlin, Jetpack Compose, Material 3 and WorkManager, using only free and open-source libraries.
+LocalWall is independently developed. If you find it useful, you can buy the developer a coffee at https://ko-fi.com/danthe100. You will also find the “Support on Ko-fi” button on Home and Settings.
 
 Requires Android 8.0 or newer.

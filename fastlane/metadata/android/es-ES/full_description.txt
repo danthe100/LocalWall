@@ -1,4 +1,4 @@
-Rotafondo mantiene tu pantalla de inicio siempre fresca rotando los fondos de los álbumes que elijas. Organiza tus fotos favoritas en colecciones, recórtalas al tamaño de tu pantalla y cambia de fondo automáticamente o con un solo toque.
+LocalWall mantiene tu pantalla de inicio siempre fresca rotando los fondos de los álbumes que elijas. Tus fotos, tus fondos, tú decides: organiza tus fotos favoritas en colecciones, recórtalas al tamaño de tu pantalla y cambia de fondo automáticamente o con un solo toque. Todo funciona sin conexión y tus datos se quedan en tu dispositivo.
 
 Funciones principales
 
@@ -12,7 +12,7 @@ Funciones principales
 
 Personalización de la interfaz
 
-Rotafondo incluye una sección de apariencia propia, no solo un color de acento:
+LocalWall incluye una sección de apariencia propia, no solo un color de acento:
 • Tema Sistema, Claro u Oscuro.
 • Color dinámico Material You en Android 12 o superior.
 • Tono de acento personalizado con deslizador y muestras predefinidas.
@@ -23,12 +23,12 @@ Rotafondo incluye una sección de apariencia propia, no solo un color de acento:
 
 Privacidad y permisos
 
-Rotafondo funciona completamente sin conexión. No solicita el permiso INTERNET y no incluye anuncios, rastreadores ni telemetría. Todos los álbumes, fotos y preferencias permanecen en tu dispositivo. Los archivos de copia de seguridad solo se escriben donde tú elijas con el selector de archivos del sistema.
+LocalWall funciona completamente sin conexión. No solicita el permiso INTERNET y no incluye anuncios, rastreadores ni telemetría. Todos los álbumes, fotos y preferencias permanecen en tu dispositivo. Los archivos de copia de seguridad solo se escriben donde tú elijas con el selector de archivos del sistema.
 
 El único permiso visible para el usuario es SET_WALLPAPER. Para la rotación programada, WorkManager declara algunos permisos internos: WAKE_LOCK, RECEIVE_BOOT_COMPLETED, ACCESS_NETWORK_STATE (solo estado de red, sin acceso a Internet) y FOREGROUND_SERVICE. Nunca se usan para rastreo ni publicidad.
 
-Libre y de código abierto
+Apoya el proyecto
 
-Rotafondo es software libre publicado bajo la Licencia Pública General GNU v3.0 o posterior. El código fuente, las instrucciones de compilación y el seguimiento de incidencias están disponibles en el repositorio del proyecto. Está desarrollado con Kotlin, Jetpack Compose, Material 3 y WorkManager, usando únicamente bibliotecas libres y de código abierto.
+LocalWall se desarrolla de forma independiente. Si te resulta útil, puedes invitar un café al desarrollador en https://ko-fi.com/danthe100. También encontrarás el botón «Apoyar en Ko-fi» en Inicio y Ajustes.
 
 Requiere Android 8.0 o superior.
