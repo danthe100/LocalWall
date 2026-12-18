@@ -7,7 +7,7 @@ Main features
 • Finishing effects: add a dark veil, blur and vignette to keep icons and widgets readable. Effects are previewed in real time and can be applied to the current wallpaper immediately.
 • Automatic rotation: enable scheduled rotation with intervals from 15 minutes to 24 hours, in order or shuffled. Pause or resume it at any time.
 • Lock screen: optionally apply the same wallpaper to both the home screen and the lock screen.
-• Widget, shortcuts and Quick Settings tile: a compact, transparent 3x1 home screen widget lets you apply the next wallpaper or switch album without opening the app, without covering wallpaper details. Long-press shortcuts allow changing the wallpaper, choosing an album or opening backup, and a Quick Settings tile applies the next wallpaper.
+• Widgets, shortcuts and Quick Settings tile: two 1x1 widgets apply the next wallpaper or switch albums, plus a combined 3x1 widget with both actions. They use Material You dynamic colors on Android 12 and newer and let you adjust each widget's background transparency and hide its text labels. Long-press shortcuts allow changing the wallpaper, choosing an album or opening backup, and a Quick Settings tile applies the next wallpaper.
 • Backup and restore: export albums, original photos, cropped wallpapers and all settings into a single ZIP file through the system file picker, and restore it later on the same or another device.
 
 Make it yours

@@ -2,10 +2,17 @@
 <resources>
     <string name="app_name">LocalWall</string>
     <string name="switch_album">Cambiar álbum</string>
-    <string name="widget_name">LocalWall</string>
-    <string name="widget_description">Cambia de fondo o de álbum sin abrir la app</string>
+    <string name="widget_name">LocalWall · Fondo y álbum</string>
+    <string name="widget_description">Dos accesos en uno: siguiente fondo y cambiar álbum</string>
+    <string name="widget_next_name">LocalWall · Siguiente fondo</string>
+    <string name="widget_next_description">Widget 1×1: aplica el siguiente fondo</string>
+    <string name="widget_album_name">LocalWall · Cambiar álbum</string>
+    <string name="widget_album_description">Widget 1×1: elige el álbum activo</string>
     <string name="widget_next">Siguiente fondo</string>
     <string name="widget_album">Cambiar álbum</string>
+    <string name="widget_next_short">Siguiente</string>
+    <string name="widget_album_short">Álbum</string>
+    <string name="widget_config_title">Personalizar widget</string>
     <string name="tile_label">Siguiente</string>
     <string name="shortcut_next">Siguiente fondo</string>
     <string name="shortcut_next_long">Cambiar al siguiente fondo</string>

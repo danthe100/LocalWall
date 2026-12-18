@@ -245,7 +245,7 @@ fun HomeScreen(
                 modifier = Modifier.padding(horizontal = 20.dp),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
             ) {
-                QuickTip("Widget: mantén pulsado el escritorio, toca Widgets y elige LocalWall.")
+                QuickTip("Widgets: mantén pulsado el escritorio, toca Widgets y elige LocalWall para añadir el combinado o los 1×1.")
                 QuickTip("Atajos: mantén pulsado el icono de la app para cambiar el fondo o el álbum.")
                 QuickTip("Mosaico: añade «Siguiente fondo» desde los ajustes rápidos.")
                 QuickTip("Copia: guarda tus álbumes, fotos y ajustes desde la pestaña Copia.")

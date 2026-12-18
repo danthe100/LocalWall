@@ -1,0 +1,1 @@
+Recortar abre ahora la galería del dispositivo. Nuevos widgets 1×1 para aplicar el siguiente fondo y cambiar de álbum, widget combinado con ambos accesos, colores Material You, transparencia configurable y opción para ocultar el texto.

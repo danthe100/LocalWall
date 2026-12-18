@@ -1,0 +1,1 @@
+Crop now opens the device gallery. New 1×1 widgets for applying the next wallpaper and switching albums, a combined widget with both actions, Material You colors, configurable transparency and an option to hide the text labels.

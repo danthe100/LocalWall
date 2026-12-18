@@ -1,11 +1,11 @@
 # LocalWall
 
-**LocalWall** es una aplicación Android local y privada para rotar fondos de pantalla organizados por álbumes. Tus fotos, tus fondos, tú decides: recorta tus fotos al tamaño real de la pantalla, aplica efectos de legibilidad, programa cambios automáticos y controla la rotación desde un widget, atajos directos o el mosaico de ajustes rápidos. Todo funciona sin conexión y tus datos permanecen en tu dispositivo.
+**LocalWall** es una aplicación Android local y privada para rotar fondos de pantalla organizados por álbumes. Tus fotos, tus fondos, tú decides: recorta tus fotos al tamaño real de la pantalla, aplica efectos de legibilidad, programa cambios automáticos y controla la rotación desde widgets, atajos directos o el mosaico de ajustes rápidos. Todo funciona sin conexión y tus datos permanecen en tu dispositivo.
 
 - **Paquete:** `app.localwall.hdanlabs.android`
 - **Categoría:** Personalización (F-Droid: `Wallpaper`, opcionalmente `Theming`)
 - **Eslogan:** «Tus fotos. Tus fondos. Tú decides.»
-- **Versión:** 1.0.0 (versionCode 1)
+- **Versión:** 1.1 (versionCode 2)
 - **Requisitos:** Android 8.0 o superior (API 26+); compilada con compileSdk/targetSdk 35
 - **Apoyar el proyecto:** [Ko-fi](https://ko-fi.com/danthe100)
 - **Licencia:** GNU General Public License v3.0 o posterior (ver [LICENSE](LICENSE))
@@ -26,7 +26,7 @@
 
 - Crea, renombra y elimina álbumes.
 - Importa una o varias fotos a la vez desde el selector del sistema.
-- **Recortar a pantalla:** pulsa «Recortar», elige una foto y encuadra con arrastre y zoom la sección que quieres destacar. El recorte se guarda como una imagen nueva del álbum con el tamaño exacto de la pantalla (por ejemplo, 750 × 1334 px).
+- **Recortar a pantalla:** pulsa «Recortar», elige una foto desde la galería del dispositivo y encuadra con arrastre y zoom la sección que quieres destacar. El recorte se guarda como una imagen nueva del álbum con el tamaño exacto de la pantalla (por ejemplo, 750 × 1334 px).
 - Los originales se guardan dentro de la app (`files/albums/images/`) y los recortes generados se guardan en `files/albums/cropped/`.
 - Elimina fotos individuales con confirmación.
 - Selecciona una foto para aplicarla como fondo o pulsa «Aplicar fondo» para la siguiente del álbum activo.
@@ -46,9 +46,12 @@
 - Orden secuencial o aleatorio.
 - Pausa y reanudación inmediatas desde Inicio o Ajustes.
 
-### Widget, atajos y mosaico
+### Widgets, atajos y mosaico
 
-- **Widget 3x1 transparente** con botones para aplicar el siguiente fondo o cambiar de álbum sin abrir la app. No muestra miniaturas ni panel de fondo, para no tapar los detalles del fondo de pantalla.
+- **Widget 1x1 «Siguiente fondo»:** aplica el siguiente fondo del álbum activo sin abrir la app.
+- **Widget 1x1 «Cambiar álbum»:** abre el selector de álbum para cambiar el álbum activo.
+- **Widget combinado 3x1 «Fondo y álbum»:** reúne los dos accesos en un solo widget.
+- Los widgets usan **colores dinámicos Material You** en Android 12 o superior (con paleta Material de respaldo en versiones anteriores). Al añadir o reconfigurar cada widget se puede ajustar su **transparencia** de 0 % (fondo opaco) a 100 % (solo iconos) y activar o desactivar el **texto** de las etiquetas.
 - **Atajos estáticos** al mantener pulsado el icono de la app: siguiente fondo, cambiar álbum y copia de seguridad.
 - **Mosaico de ajustes rápidos** («Siguiente») que aplica el siguiente fondo.
 - La actividad de cambio de álbum es translúcida y compacta, pensada para usarse desde el widget o los atajos.
@@ -139,7 +142,11 @@ app/src/main/java/app/localwall/hdanlabs/android/
 │   ├── ImageCrop.kt       # recorte interactivo a tamaño de pantalla
 │   ├── RotationScheduler.kt
 │   └── RotationWorker.kt
-├── widget/LocalWallWidgetProvider.kt
+├── widget/
+│   ├── LocalWallWidgetProvider.kt # proveedores de los widgets y acciones
+│   ├── WidgetViews.kt             # layouts, PendingIntents y actualización
+│   ├── WidgetPrefs.kt             # transparencia por widget
+│   └── WidgetConfigActivity.kt    # configuración de transparencia
 └── ui/
     ├── MainViewModel.kt, LocalWallRoot.kt, ImageLoader.kt
     ├── components/Common.kt

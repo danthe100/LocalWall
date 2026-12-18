@@ -1,6 +1,10 @@
 package app.localwall.hdanlabs.android.ui.screens
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.net.Uri
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -73,9 +77,27 @@ fun AlbumDetailScreen(
     val (screenWidth, screenHeight) = remember { vm.screenSize() }
     var cropSource by remember { mutableStateOf<Uri?>(null) }
     val cropPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            result.data?.data?.let { cropSource = it }
+        }
+    }
+    val cropFallbackPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) cropSource = uri
+    }
+    val openCropGallery = {
+        val galleryIntent = Intent(
+            Intent.ACTION_PICK,
+            MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        ).apply { type = "image/*" }
+        try {
+            cropPicker.launch(galleryIntent)
+        } catch (_: ActivityNotFoundException) {
+            cropFallbackPicker.launch("image/*")
+        }
     }
     var deleteTarget by remember { mutableStateOf<WallpaperImage?>(null) }
 
@@ -122,7 +144,7 @@ fun AlbumDetailScreen(
                 Text("Añadir fotos", maxLines = 1)
             }
             FilledTonalButton(
-                onClick = { cropPicker.launch("image/*") },
+                onClick = openCropGallery,
                 enabled = busy == null,
                 shape = MaterialTheme.shapes.large,
                 modifier = Modifier

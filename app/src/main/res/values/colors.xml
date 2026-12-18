@@ -2,4 +2,8 @@
 <resources>
     <color name="window_background">#FF043B3A</color>
     <color name="splash_background">#FF006A6A</color>
+    <color name="widget_surface">#F3EDF7</color>
+    <color name="widget_text">#1D1B20</color>
+    <color name="widget_icon">#006A6A</color>
+    <color name="widget_outline">#26000000</color>
 </resources>
